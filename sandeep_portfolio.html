@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Venkata Sandeep Bandaru — DevOps & SRE Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f5f5f3;
+      --bg-tertiary: #efefed;
+      --text: #1a1a1a;
+      --text-secondary: #666660;
+      --text-tertiary: #999994;
+      --border: rgba(0,0,0,0.12);
+      --border-secondary: rgba(0,0,0,0.22);
+      --info-bg: #e6f1fb;
+      --info-text: #185fa5;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1a1a;
+        --bg-secondary: #242424;
+        --bg-tertiary: #2e2e2e;
+        --text: #f0f0ee;
+        --text-secondary: #aaa9a3;
+        --text-tertiary: #666660;
+        --border: rgba(255,255,255,0.12);
+        --border-secondary: rgba(255,255,255,0.22);
+        --info-bg: #0c447c;
+        --info-text: #b5d4f4;
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg-tertiary);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .port {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--bg-tertiary);
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.25rem 1.5rem;
+      border-bottom: 0.5px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-logo {
+      font-family: 'DM Mono', monospace;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a {
+      font-size: 13px;
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      padding: 3rem 1.5rem 2.5rem;
+      background: var(--bg);
+      border-bottom: 0.5px solid var(--border);
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-secondary);
+      border: 0.5px solid var(--border);
+      border-radius: 100px;
+      padding: 4px 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 1.25rem;
+    }
+    .hero-badge::before {
+      content: '';
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #3B6D11;
+    }
+    .hero h1 {
+      font-size: 36px;
+      font-weight: 500;
+      letter-spacing: -0.5px;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+    .hero h1 span {
+      color: var(--text-secondary);
+      font-weight: 300;
+    }
+    .hero-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      max-width: 520px;
+      margin-bottom: 1.75rem;
+    }
+    .hero-ctas { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--text);
+      color: var(--bg);
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 9px 20px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover { opacity: 0.85; }
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 0.5px solid var(--border-secondary);
+      border-radius: var(--radius-md);
+      padding: 9px 20px;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-secondary:hover { background: var(--bg-secondary); }
+
+    /* STATS */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 0.5px solid var(--border);
+      background: var(--bg);
+    }
+    .stat {
+      padding: 1.25rem 1.5rem;
+      border-right: 0.5px solid var(--border);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-size: 22px; font-weight: 500; margin-bottom: 2px; }
+    .stat-label { font-size: 12px; color: var(--text-secondary); }
+
+    /* SECTIONS */
+    .section {
+      padding: 2rem 1.5rem;
+      border-bottom: 0.5px solid var(--border);
+      background: var(--bg);
+      margin-top: 8px;
+    }
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--text-tertiary);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1.25rem;
+    }
+
+    /* SKILLS */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .skill-group {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+    .skill-group-title {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 12px;
+      font-family: 'DM Mono', monospace;
+      background: var(--bg);
+      border: 0.5px solid var(--border);
+      border-radius: 4px;
+      padding: 3px 8px;
+      color: var(--text);
+    }
+
+    /* PROJECTS */
+    .projects { display: flex; flex-direction: column; gap: 10px; }
+    .project-card {
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      background: var(--bg);
+    }
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+      gap: 10px;
+    }
+    .project-title { font-size: 15px; font-weight: 500; }
+    .project-badge {
+      font-size: 11px;
+      font-family: 'DM Mono', monospace;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--info-bg);
+      color: var(--info-text);
+      white-space: nowrap;
+    }
+    .project-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+    .project-stack { display: flex; gap: 6px; flex-wrap: wrap; }
+    .stack-item {
+      font-size: 11px;
+      font-family: 'DM Mono', monospace;
+      color: var(--text-tertiary);
+      background: var(--bg-secondary);
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+
+    /* EXPERIENCE */
+    .exp-list { display: flex; flex-direction: column; }
+    .exp-item {
+      padding: 1.125rem 0;
+      border-bottom: 0.5px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr auto;
+    }
+    .exp-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .exp-role { font-size: 14px; font-weight: 500; margin-bottom: 2px; }
+    .exp-company { font-size: 13px; color: var(--text-secondary); }
+    .exp-period {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--text-tertiary);
+      white-space: nowrap;
+    }
+    .exp-details {
+      grid-column: 1 / -1;
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    /* CONTACT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .contact-item {
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.875rem 1rem;
+      background: var(--bg);
+      text-decoration: none;
+      display: block;
+      transition: background 0.15s;
+    }
+    .contact-item:hover { background: var(--bg-secondary); }
+    .contact-type {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      font-family: 'DM Mono', monospace;
+      margin-bottom: 3px;
+    }
+    .contact-val {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      word-break: break-all;
+    }
+
+    .edit-hint {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      font-family: 'DM Mono', monospace;
+      margin-top: 1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-size: 12px;
+      color: var(--text-tertiary);
+      font-family: 'DM Mono', monospace;
+      background: var(--bg);
+      margin-top: 8px;
+      border-top: 0.5px solid var(--border);
+    }
+
+    @media (max-width: 520px) {
+      .hero h1 { font-size: 26px; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
+      .stat { border-right: none; border-bottom: 0.5px solid var(--border); }
+      .stat:last-child { border-bottom: none; }
+      .nav-links { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="port">
+
+  <nav>
+    <span class="nav-logo">vsandeep.dev</span>
+    <div class="nav-links">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#experience">experience</a>
+      <a href="#contact">contact</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero" id="about">
+    <div class="hero-badge">Open to opportunities</div>
+    <h1>Venkata Sandeep<br><span>DevOps &amp; SRE Engineer</span></h1>
+    <p class="hero-sub">Software professional with 8+ years of experience as a Software Engineer, DevOps/SRE Engineer, and Cloud Architect (AWS &amp; Azure). Specializing in Linux infrastructure administration and supporting multi-platform infrastructure across data centers and cloud environments.</p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="#contact" class="btn-secondary">Get in Touch</a>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">8+</div>
+      <div class="stat-label">Years experience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">AWS &amp; Azure</div>
+      <div class="stat-label">Cloud platforms</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">99.9%</div>
+      <div class="stat-label">Uptime target</div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div class="section" id="skills">
+    <div class="section-label">Skills &amp; Tools</div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Cloud Platforms</div>
+        <div class="skill-tags">
+          <span class="tag">AWS</span>
+          <span class="tag">Azure</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Containers &amp; Orchestration</div>
+        <div class="skill-tags">
+          <span class="tag">Kubernetes</span>
+          <span class="tag">Docker</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Infrastructure as Code</div>
+        <div class="skill-tags">
+          <span class="tag">Terraform</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">OS &amp; Systems</div>
+        <div class="skill-tags">
+          <span class="tag">Linux</span>
+          <span class="tag">Bash</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Reliability Engineering</div>
+        <div class="skill-tags">
+          <span class="tag">SRE</span>
+          <span class="tag">On-call</span>
+          <span class="tag">Incident Mgmt</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Infrastructure</div>
+        <div class="skill-tags">
+          <span class="tag">Data Centers</span>
+          <span class="tag">Multi-platform</span>
+          <span class="tag">Networking</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="section" id="projects">
+    <div class="section-label">Featured Projects</div>
+    <div class="projects">
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-title">Cloud Infrastructure Management</div>
+          <span class="project-badge">AWS / Azure</span>
+        </div>
+        <p class="project-desc">Managed and maintained cloud infrastructure across AWS and Azure, handling provisioning, scaling, and cost optimization for multi-environment deployments supporting production workloads.</p>
+        <div class="project-stack">
+          <span class="stack-item">AWS</span>
+          <span class="stack-item">Azure</span>
+          <span class="stack-item">Terraform</span>
+          <span class="stack-item">Linux</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-title">Kubernetes &amp; Container Platform</div>
+          <span class="project-badge">DevOps</span>
+        </div>
+        <p class="project-desc">Set up and administered Kubernetes clusters for containerized workloads, managing deployments, scaling policies, and day-to-day operations across development and production environments.</p>
+        <div class="project-stack">
+          <span class="stack-item">Kubernetes</span>
+          <span class="stack-item">Docker</span>
+          <span class="stack-item">Helm</span>
+          <span class="stack-item">Terraform</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-header">
+          <div class="project-title">IT Infrastructure Administration</div>
+          <span class="project-badge">SRE</span>
+        </div>
+        <p class="project-desc">Provided daily administration and deployment support across multi-platform infrastructure spanning on-prem data centers and cloud environments, ensuring reliability and minimal downtime.</p>
+        <div class="project-stack">
+          <span class="stack-item">Linux</span>
+          <span class="stack-item">Bash</span>
+          <span class="stack-item">AWS</span>
+          <span class="stack-item">Monitoring</span>
+        </div>
+      </div>
+
+    </div>
+    <p class="edit-hint">// tip: add real project names, outcomes, and GitHub links for more impact</p>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="section" id="experience">
+    <div class="section-label">Experience</div>
+    <div class="exp-list">
+
+      <div class="exp-item">
+        <div>
+          <div class="exp-role">DevOps / SRE Engineer</div>
+          <div class="exp-company">Applied Materials &middot; Contract</div>
+        </div>
+        <div class="exp-period">May 2023 — Mar 2025</div>
+        <div class="exp-details">Supporting multi-platform infrastructure across data centers and cloud (AWS, Azure). Handling deployments, incident response, and day-to-day Linux infrastructure administration.</div>
+      </div>
+
+      <div class="exp-item">
+        <div>
+          <div class="exp-role">DevOps / SRE Engineer</div>
+          <div class="exp-company">Bank of the West &middot; Contract</div>
+        </div>
+        <div class="exp-period">Mar 2021 — Apr 2023</div>
+        <div class="exp-details">Managed cloud infrastructure and supported reliability engineering initiatives. Ensured high availability across banking systems and cloud-hosted services.</div>
+      </div>
+
+      <div class="exp-item">
+        <div>
+          <div class="exp-role">Cloud Infrastructure Engineer</div>
+          <div class="exp-company">PayPal &middot; Contract</div>
+        </div>
+        <div class="exp-period">Jan 2020 — Mar 2021</div>
+        <div class="exp-details">Managed cloud resources on AWS and Azure. Introduced Terraform-based IaC practices and containerized workloads using Docker and Kubernetes.</div>
+      </div>
+
+      <div class="exp-item">
+        <div>
+          <div class="exp-role">Systems / Infrastructure Engineer</div>
+          <div class="exp-company">Cat Financial &middot; Contract</div>
+        </div>
+        <div class="exp-period">Jan 2019 — Dec 2019</div>
+        <div class="exp-details">Provided Linux infrastructure support and assisted in cloud migration planning. Worked across on-prem and cloud environments to ensure system reliability.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="section" id="contact">
+    <div class="section-label">Contact</div>
+    <div class="contact-grid">
+      <a class="contact-item" href="mailto:sandeep.bandaru18@gmail.com">
+        <div class="contact-type">email</div>
+        <div class="contact-val">sandeep.bandaru18@gmail.com</div>
+      </a>
+      <a class="contact-item" href="https://www.linkedin.com/in/v-sandeep-kumar-45186692/" target="_blank" rel="noopener">
+        <div class="contact-type">linkedin</div>
+        <div class="contact-val">v-sandeep-kumar</div>
+      </a>
+      <a class="contact-item" href="https://github.com/sandeep18-09" target="_blank" rel="noopener">
+        <div class="contact-type">github</div>
+        <div class="contact-val">sandeep18-09</div>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Venkata Sandeep Bandaru &mdash; Built with care
+  </footer>
+
+</div>
+</body>
+</html>
